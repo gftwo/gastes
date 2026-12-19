@@ -1,0 +1,128 @@
+name: Build APK Android
+
+on:
+  workflow_dispatch:        # jalankan manual dari tab Actions
+  push:
+    tags: ['apk-*']         # atau beri tag, mis. apk-9.8
+
+permissions:
+  contents: write           # untuk mengunggah APK ke GitHub Releases
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      # Kunci tanda tangan TETAP (diisi sekali di Settings > Secrets). Tanpa ini APK tetap jadi,
+      # tapi bertanda tangan acak sehingga tidak bisa menimpa versi lama (harus hapus-pasang).
+      BYGF_KS_B64: ${{ secrets.BYGF_KEYSTORE_B64 }}
+      BYGF_KS_PASS: ${{ secrets.BYGF_KEYSTORE_PASSWORD }}
+      BYGF_KS_ALIAS: ${{ secrets.BYGF_KEY_ALIAS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+
+      - name: Pasang dependensi
+        run: npm install --no-audit --no-fund
+
+      - name: Siapkan folder www
+        run: npm run build:www
+
+      - name: Buat proyek Android
+        run: npx cap add android
+
+      - name: Pasang widget, plugin BygfNative & sidik jari
+        run: python3 native/android/apply.py android/app
+
+      - name: Izin notifikasi & alarm tepat waktu
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          python3 - "$MANIFEST" <<'PY'
+          import sys
+          p = sys.argv[1]; s = open(p, encoding='utf-8').read()
+          perms = ['android.permission.POST_NOTIFICATIONS', 'android.permission.SCHEDULE_EXACT_ALARM',
+                   'android.permission.USE_EXACT_ALARM', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.VIBRATE']
+          add = ''.join(f'    <uses-permission android:name="{x}" />\n' for x in perms if x not in s)
+          s = s.replace('<application', add + '    <application', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+          cat "$MANIFEST"
+
+      - name: Ikon notifikasi (siluet putih)
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cat > android/app/src/main/res/drawable/ic_stat_icon_config_sample.xml <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M12,22c1.1,0 2,-0.9 2,-2h-4c0,1.1 0.9,2 2,2zM18,16v-5c0,-3.07 -1.63,-5.64 -4.5,-6.32V4c0,-0.83 -0.67,-1.5 -1.5,-1.5s-1.5,0.67 -1.5,1.5v0.68C7.64,5.36 6,7.92 6,11v5l-2,2v1h16v-1l-2,-2z"/>
+          </vector>
+          XML
+
+      - name: Nomor build & tanda tangan tetap
+        run: |
+          HAS=0
+          if [ -n "$BYGF_KS_B64" ] && [ -n "$BYGF_KS_PASS" ] && [ -n "$BYGF_KS_ALIAS" ]; then
+            echo "$BYGF_KS_B64" | base64 -d > "$RUNNER_TEMP/bygf.jks"
+            echo "BYGF_KS_FILE=$RUNNER_TEMP/bygf.jks" >> "$GITHUB_ENV"
+            HAS=1
+          else
+            echo "::warning::Secrets kunci tanda tangan belum diisi. APK memakai kunci acak dan TIDAK bisa menimpa versi lama. Lihat PANDUAN_APK.md."
+          fi
+          echo "BYGF_SIGNED=$HAS" >> "$GITHUB_ENV"
+          VER=$(node -p "require('./package.json').version")
+          python3 - android/app/build.gradle "$VER" "$GITHUB_RUN_NUMBER" "$HAS" <<'PY'
+          import re, sys
+          path, ver, run, has = sys.argv[1:5]
+          s = open(path, encoding='utf-8').read()
+          s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode ' + run, s, count=1)
+          s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "' + ver + '"', s, count=1)
+          if not (n1 and n2): sys.exit('GAGAL: versionCode/versionName tidak ditemukan di build.gradle')
+          if has == '1':
+              sign = ('    signingConfigs {\n        bygf {\n'
+                      '            storeFile file(System.getenv("BYGF_KS_FILE"))\n'
+                      '            storePassword System.getenv("BYGF_KS_PASS")\n'
+                      '            keyAlias System.getenv("BYGF_KS_ALIAS")\n'
+                      '            keyPassword System.getenv("BYGF_KS_PASS")\n'
+                      '        }\n    }\n')
+              s, n3 = re.subn(r'^([ \t]*)buildTypes\s*\{', lambda m: sign + m.group(1) + 'buildTypes {\n' + m.group(1) + '    debug {\n' + m.group(1) + '        signingConfig signingConfigs.bygf\n' + m.group(1) + '    }', s, count=1, flags=re.M)
+              if not n3: sys.exit('GAGAL: blok buildTypes tidak ditemukan di build.gradle')
+          open(path, 'w', encoding='utf-8').write(s)
+          PY
+          echo "versionCode=$GITHUB_RUN_NUMBER versionName=$VER signed=$HAS"
+          grep -n "versionCode\|versionName\|signingConfig" android/app/build.gradle
+
+      - name: Sinkronkan & bangun APK
+        run: |
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      - name: Beri nama APK
+        id: apk
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          cp android/app/build/outputs/apk/debug/app-debug.apk "BYgf-v$VER.apk"
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          keytool -printcert -jarfile "BYgf-v$VER.apk" | grep -i "SHA256" || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BYgf-apk
+          path: BYgf-v${{ steps.apk.outputs.ver }}.apk
+
+      # Hanya APK bertanda tangan tetap yang dirilis, karena hanya itu yang bisa dipasang sebagai pembaruan.
+      # Tag "vX.Y.Z" dibaca fitur "Cek pembaruan" di dalam aplikasi.
+      - name: Rilis di GitHub Releases
+        if: env.BYGF_SIGNED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ steps.apk.outputs.ver }}
+        run: |
+          TAG="v$VER"; FILE="BYgf-v$VER.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" --target "$GITHUB_SHA" --title "BYgf $TAG" --notes "APK BYgf $TAG. Pasang langsung di atas versi lama (tanpa hapus), atau lewat Setelan > Cek pembaruan di aplikasi." --latest
+          fi
