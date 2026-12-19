@@ -1,2 +1,4 @@
-/* Ganti baris --primary-gradient pada :root[data-theme-preset="editorial"] di css/bygf-themes.css */
---primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 58%, 42%), hsl(calc(var(--hue-primary) + 12), 54%, 34%));
+/* Tambahan revisi tema editorial */
+:root[data-theme-preset="editorial"] {
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 58%, 42%), hsl(calc(var(--hue-primary) + 12), 54%, 34%));
+}
