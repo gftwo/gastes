@@ -1,0 +1,66 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES (LIGHT & DARK MODE)
+   ========================================================================== */
+:root {
+    --hue-primary: 244;
+    --sat-primary: 75%;
+
+    --primary: hsl(var(--hue-primary), var(--sat-primary), 59%);
+    --primary-dark: hsl(var(--hue-primary), var(--sat-primary), 45%);
+    --primary-light: hsl(var(--hue-primary), var(--sat-primary), 92%);
+    --primary-gradient: linear-gradient(
+        135deg,
+        hsl(var(--hue-primary), var(--sat-primary), 56%),
+        hsl(calc(var(--hue-primary) + 18), var(--sat-primary), 66%)
+    );
+
+    --success: #10b981; --success-dark: #059669; --success-light: #d1fae5;
+    --danger: #ef4444; --danger-dark: #dc2626; --danger-light: #fee2e2;
+    --warning: #f59e0b; --warning-dark: #d97706; --warning-light: #fef3c7;
+
+    --premium-gold: #fbbf24;
+    --premium-gradient: linear-gradient(135deg, #f59e0b, #fbbf24, #fde68a);
+
+    --bg-body: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #f1f5f9;
+    --bg-glass: rgba(255, 255, 255, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.65);
+
+    --text-main: #0f172a; --text-muted: #64748b; --text-light: #475569;
+    --border-light: rgba(15, 23, 42, 0.08);
+    --border-medium: rgba(15, 23, 42, 0.14);
+
+    /* Shadow bertingkat yang lebih lembut & realistis */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+    --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.09), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    --shadow-float: 0 22px 44px -10px rgba(15, 23, 42, 0.14), 0 8px 16px -6px rgba(15, 23, 42, 0.06);
+    --shadow-premium: 0 12px 28px -6px rgba(245, 158, 11, 0.35);
+
+    --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 26px; --radius-full: 9999px;
+    --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --transition-normal: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --transition-bounce: 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] {
+    --bg-body: #0b1120;
+    --bg-surface: #151f32;
+    --bg-surface-hover: #1e293b;
+    --bg-glass: rgba(21, 31, 50, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    --text-main: #f8fafc; --text-muted: #94a3b8; --text-light: #cbd5e1;
+    --border-light: rgba(148, 163, 184, 0.14);
+    --border-medium: rgba(148, 163, 184, 0.24);
+
+    --primary-light: hsla(var(--hue-primary), var(--sat-primary), 59%, 0.16);
+    --success-light: rgba(16, 185, 129, 0.16);
+    --danger-light: rgba(239, 68, 68, 0.16);
+    --warning-light: rgba(245, 158, 11, 0.16);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 14px 32px -8px rgba(0, 0, 0, 0.55);
+}

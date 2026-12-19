@@ -1,0 +1,247 @@
+/* ==========================================================================
+   BYgf — 4 TEMA
+   editorial (default) · neon (gelap modern) · minimal · playful
+   Setiap tema mendefinisikan ulang seluruh token desain aplikasi, sehingga
+   semua tab ikut berubah tanpa menyentuh logika. Atribut dipasang oleh
+   App.Theme.changePreset() pada <html data-theme-preset="...">.
+   ========================================================================== */
+:root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --nav-w: 264px;
+}
+
+/* ---------- 1. EDITORIAL HANGAT (default) ---------- */
+:root[data-theme-preset="editorial"] {
+    --hue-primary: 14;
+    --font-display: 'Fraunces', Georgia, serif; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --bg-body: #f3ede2; --bg-surface: #fbf8f1; --bg-surface-hover: #f0e8d9; --bg-glass: rgba(251,248,241,.9);
+    --text-main: #2a2018; --text-muted: #75654f; --text-light: #726653;
+    --border-light: #e4d9c5; --border-medium: #d3c4a8;
+    --primary: hsl(var(--hue-primary), 58%, 42%); --primary-dark: hsl(var(--hue-primary), 60%, 32%);
+    --primary-light: hsl(var(--hue-primary), 55%, 91%);
+    --primary-gradient: linear-gradient(var(--primary), var(--primary));
+    --success: #2f7d5b; --success-dark: #1f5c42; --success-light: #dcefe4;
+    --danger: #b4412f; --danger-dark: #8f3122; --danger-light: #f6dfd9;
+    --warning: #b9801a; --warning-dark: #8f6112; --warning-light: #f6e8c8;
+    --shadow-sm: 0 1px 0 rgba(42,32,24,.06); --shadow-md: 0 2px 0 rgba(42,32,24,.05), 0 6px 16px -8px rgba(42,32,24,.15);
+    --shadow-lg: 0 2px 0 rgba(42,32,24,.05), 0 14px 30px -14px rgba(42,32,24,.22); --shadow-float: 0 20px 44px -16px rgba(42,32,24,.3);
+    --radius-sm: 5px; --radius-md: 9px; --radius-lg: 13px; --radius-xl: 16px;
+    --nav-bg: #2a2018; --nav-fg: #f3ede2; --nav-dim: rgba(243,237,226,.6); --nav-hover: rgba(243,237,226,.08);
+    --nav-active-bg: #f3ede2; --nav-active-fg: #2a2018;
+}
+:root[data-theme-preset="editorial"] .ambient-bg { background: radial-gradient(ellipse at 100% 0%, rgba(200,120,70,.10), transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(120,140,90,.08), transparent 50%); }
+:root[data-theme-preset="editorial"] .card { border-width: 1px; box-shadow: var(--shadow-md); }
+:root[data-theme-preset="editorial"] .btn-primary { box-shadow: 0 2px 0 hsl(var(--hue-primary), 60%, 28%); }
+
+/* ---------- 2. GELAP FUTURISTIK ---------- */
+:root[data-theme-preset="neon"] {
+    --hue-primary: 265;
+    --font-display: 'Space Grotesk', system-ui, sans-serif; --font-body: 'Space Grotesk', system-ui, sans-serif;
+    --bg-body: #06060d; --bg-surface: #0f1020; --bg-surface-hover: #181a30; --bg-glass: rgba(15,16,32,.82);
+    --text-main: #eceeff; --text-muted: #9a9fc8; --text-light: #7d82a8;
+    --border-light: rgba(150,140,255,.16); --border-medium: rgba(150,140,255,.28);
+    --primary: hsl(var(--hue-primary), 95%, 68%); --primary-dark: hsl(var(--hue-primary), 80%, 55%);
+    --primary-light: hsla(var(--hue-primary), 95%, 68%, .16);
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 90%, 62%), hsl(calc(var(--hue-primary) - 80), 95%, 56%));
+    --success: #34e0a1; --success-dark: #1bb97f; --success-light: rgba(52,224,161,.14);
+    --danger: #ff5c7a; --danger-dark: #ff3d63; --danger-light: rgba(255,92,122,.14);
+    --warning: #ffc247; --warning-dark: #ffb020; --warning-light: rgba(255,194,71,.14);
+    --shadow-sm: 0 0 0 1px rgba(150,140,255,.12); --shadow-md: 0 0 0 1px rgba(150,140,255,.14), 0 10px 30px -12px hsla(var(--hue-primary), 95%, 60%, .45);
+    --shadow-lg: 0 0 0 1px rgba(150,140,255,.16), 0 18px 50px -16px hsla(var(--hue-primary), 95%, 60%, .5); --shadow-float: 0 24px 60px -16px hsla(var(--hue-primary), 95%, 60%, .6);
+    --radius-sm: 8px; --radius-md: 13px; --radius-lg: 18px; --radius-xl: 24px;
+    --nav-bg: rgba(10,10,22,.92); --nav-fg: #eceeff; --nav-dim: #8b90bb; --nav-hover: rgba(150,140,255,.1);
+    --nav-active-bg: var(--primary-gradient); --nav-active-fg: #fff;
+}
+:root[data-theme-preset="neon"] .ambient-bg { background: radial-gradient(circle at 12% 0%, hsla(var(--hue-primary), 95%, 60%, .28), transparent 45%), radial-gradient(circle at 95% 85%, rgba(0,220,255,.16), transparent 50%); }
+:root[data-theme-preset="neon"] .card { backdrop-filter: blur(10px); }
+:root[data-theme-preset="neon"] .btn-primary { box-shadow: 0 0 24px -4px hsla(var(--hue-primary), 95%, 60%, .7); }
+
+/* ---------- 3. MINIMAL BERSIH ---------- */
+:root[data-theme-preset="minimal"] {
+    --hue-primary: 240;
+    --font-display: 'Inter', system-ui, sans-serif; --font-body: 'Inter', system-ui, sans-serif;
+    --bg-body: #fafafa; --bg-surface: #ffffff; --bg-surface-hover: #f4f4f5; --bg-glass: rgba(255,255,255,.9);
+    --text-main: #111114; --text-muted: #6b6b76; --text-light: #6e6e7a;
+    --border-light: #ececef; --border-medium: #dcdce1;
+    --primary: #18181b; --primary-dark: #000; --primary-light: #f0f0f3;
+    --primary-gradient: linear-gradient(#18181b, #18181b);
+    --success: #16a34a; --success-dark: #15803d; --success-light: #e7f6ec;
+    --danger: #dc2626; --danger-dark: #b91c1c; --danger-light: #fdeaea;
+    --warning: #d97706; --warning-dark: #b45309; --warning-light: #fdf1dc;
+    --shadow-sm: none; --shadow-md: 0 1px 2px rgba(0,0,0,.04); --shadow-lg: 0 1px 3px rgba(0,0,0,.05), 0 8px 24px -12px rgba(0,0,0,.08); --shadow-float: 0 16px 40px -12px rgba(0,0,0,.18);
+    --radius-sm: 6px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 12px;
+    --nav-bg: #ffffff; --nav-fg: #111114; --nav-dim: #6b6b76; --nav-hover: #f4f4f5;
+    --nav-active-bg: #f1f1f3; --nav-active-fg: #111114;
+}
+:root[data-theme-preset="minimal"] .ambient-bg { background: none; }
+:root[data-theme-preset="minimal"] .card { box-shadow: var(--shadow-md); }
+
+/* ---------- 4. PLAYFUL BERWARNA ---------- */
+:root[data-theme-preset="playful"] {
+    --hue-primary: 335;
+    --font-display: 'Nunito', system-ui, sans-serif; --font-body: 'Nunito', system-ui, sans-serif;
+    --bg-body: #fff3dc; --bg-surface: #ffffff; --bg-surface-hover: #fff0cf; --bg-glass: rgba(255,255,255,.92);
+    --text-main: #2b1b3d; --text-muted: #7b6a8f; --text-light: #796492;
+    --border-light: #2b1b3d1f; --border-medium: #2b1b3d40;
+    --primary: hsl(var(--hue-primary), 88%, 58%); --primary-dark: hsl(var(--hue-primary), 80%, 44%); --primary-light: hsl(var(--hue-primary), 100%, 94%);
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 90%, 60%), hsl(calc(var(--hue-primary) + 40), 95%, 62%));
+    --success: #14b87a; --success-dark: #0d9460; --success-light: #d4f7e8;
+    --danger: #f0405f; --danger-dark: #cf2745; --danger-light: #ffe0e6;
+    --warning: #ff9f1c; --warning-dark: #e08000; --warning-light: #ffecc7;
+    --shadow-sm: 0 2px 0 rgba(43,27,61,.12); --shadow-md: 0 4px 0 rgba(43,27,61,.14); --shadow-lg: 0 6px 0 rgba(43,27,61,.14), 0 18px 30px -14px rgba(43,27,61,.2); --shadow-float: 0 8px 0 rgba(43,27,61,.14), 0 24px 40px -16px rgba(43,27,61,.3);
+    --radius-sm: 12px; --radius-md: 18px; --radius-lg: 24px; --radius-xl: 30px;
+    --nav-bg: #ffc93c; --nav-fg: #2b1b3d; --nav-dim: rgba(43,27,61,.65); --nav-hover: rgba(43,27,61,.08);
+    --nav-active-bg: #ffffff; --nav-active-fg: #2b1b3d;
+}
+:root[data-theme-preset="playful"] .ambient-bg { background: radial-gradient(circle at 90% 8%, rgba(255,95,160,.18), transparent 40%), radial-gradient(circle at 5% 90%, rgba(60,200,180,.18), transparent 45%); }
+:root[data-theme-preset="playful"] .card { border: 2px solid var(--border-medium); }
+:root[data-theme-preset="playful"] .btn { border: 2px solid rgba(43,27,61,.85); box-shadow: 0 3px 0 rgba(43,27,61,.85); font-weight: 800; }
+:root[data-theme-preset="playful"] .btn:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(43,27,61,.85); }
+
+
+/* ---------- 5. LAUT (terang, biru-teal) — tata letak: menu atas ---------- */
+:root[data-theme-preset="laut"] {
+    --hue-primary: 190;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --bg-body: #eef6f8; --bg-surface: #ffffff; --bg-surface-hover: #e3f0f3; --bg-glass: rgba(255,255,255,.88);
+    --text-main: #0d2b36; --text-muted: #517481; --text-light: #516f7b;
+    --border-light: #d5e6ea; --border-medium: #b9d3da;
+    --primary: hsl(var(--hue-primary), 80%, 33%); --primary-dark: hsl(var(--hue-primary), 85%, 25%);
+    --primary-light: hsl(var(--hue-primary), 60%, 91%);
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 80%, 36%), hsl(calc(var(--hue-primary) + 24), 78%, 42%));
+    --success: #1c8a62; --success-dark: #146b4b; --success-light: #d6f0e6;
+    --danger: #d1435b; --danger-dark: #a8304a; --danger-light: #fbe1e6;
+    --warning: #c68412; --warning-dark: #9a650b; --warning-light: #faecc9;
+    --shadow-sm: 0 1px 2px rgba(13,43,54,.06); --shadow-md: 0 6px 20px -10px rgba(13,43,54,.2);
+    --shadow-lg: 0 16px 36px -14px rgba(13,43,54,.28); --shadow-float: 0 22px 48px -16px rgba(13,43,54,.35);
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 22px;
+    --nav-bg: rgba(255,255,255,.94); --nav-fg: #0d2b36; --nav-dim: #5f8591; --nav-hover: rgba(15,110,130,.08);
+    --nav-active-bg: var(--primary-gradient); --nav-active-fg: #fff;
+}
+:root[data-theme-preset="laut"] .ambient-bg { background: radial-gradient(circle at 8% 0%, hsla(var(--hue-primary), 80%, 60%, .18), transparent 45%), radial-gradient(circle at 96% 90%, hsla(calc(var(--hue-primary) + 40), 80%, 65%, .14), transparent 50%); }
+:root[data-theme-preset="laut"] .card { border-radius: var(--radius-lg); }
+
+/* ---------- 6. SENJA (gelap hangat, ungu-oranye) — tata letak: rel ikon ---------- */
+:root[data-theme-preset="senja"] {
+    --hue-primary: 24;
+    --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter', system-ui, sans-serif;
+    --bg-body: #17101f; --bg-surface: #211730; --bg-surface-hover: #2b1f3d; --bg-glass: rgba(33,23,48,.86);
+    --text-main: #f6ece4; --text-muted: #b9a6bd; --text-light: #96889f;
+    --border-light: rgba(255,190,150,.13); --border-medium: rgba(255,190,150,.24);
+    --primary: hsl(var(--hue-primary), 92%, 62%); --primary-dark: hsl(var(--hue-primary), 85%, 50%);
+    --primary-light: hsla(var(--hue-primary), 92%, 62%, .16);
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 92%, 58%), hsl(calc(var(--hue-primary) + 316), 70%, 52%));
+    --success: #5fd6a2; --success-dark: #36b784; --success-light: rgba(95,214,162,.14);
+    --danger: #ff6f78; --danger-dark: #f0505c; --danger-light: rgba(255,111,120,.15);
+    --warning: #ffc255; --warning-dark: #f0a92c; --warning-light: rgba(255,194,85,.15);
+    --shadow-sm: 0 0 0 1px rgba(255,190,150,.08); --shadow-md: 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg: 0 16px 40px -14px rgba(0,0,0,.7); --shadow-float: 0 24px 56px -16px rgba(0,0,0,.8);
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-xl: 24px;
+    --nav-bg: #120b19; --nav-fg: #f6ece4; --nav-dim: #a8949f; --nav-hover: rgba(255,190,150,.09);
+    --nav-active-bg: var(--primary-gradient); --nav-active-fg: #1a0f1c;
+}
+:root[data-theme-preset="senja"] .ambient-bg { background: radial-gradient(circle at 100% 0%, hsla(var(--hue-primary), 92%, 60%, .22), transparent 48%), radial-gradient(circle at 0% 100%, rgba(150,70,200,.2), transparent 50%); }
+:root[data-theme-preset="senja"] .btn-primary { color: #1a0f1c; }
+
+/* ---------- 7. BYBI (terang mint) — navigasi: maskot robot melayang (tahan = menu). Lihat js/bybi-nav.js ---------- */
+:root[data-theme-preset="bybi"] {
+    --hue-primary: 158;
+    --font-display: 'Nunito', system-ui, sans-serif; --font-body: 'Nunito', system-ui, sans-serif;
+    --bg-body: #eaf4ee; --bg-surface: #ffffff; --bg-surface-hover: #e2f0e8; --bg-glass: rgba(255,255,255,.9);
+    --text-main: #10261d; --text-muted: #53685e; --text-light: #5b6f65;
+    --border-light: #d3e5db; --border-medium: #b6d3c4;
+    --primary: hsl(var(--hue-primary), 60%, 32%); --primary-dark: hsl(var(--hue-primary), 65%, 24%);
+    --primary-light: hsl(var(--hue-primary), 45%, 90%);
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 62%, 35%), hsl(calc(var(--hue-primary) + 24), 58%, 40%));
+    --success: #1f8f5f; --success-dark: #166e49; --success-light: #d5f0e2;
+    --danger: #cf4258; --danger-dark: #a8304a; --danger-light: #fbe1e6;
+    --warning: #c4851a; --warning-dark: #96640f; --warning-light: #f8ebc9;
+    --shadow-sm: 0 1px 2px rgba(16,38,29,.06); --shadow-md: 0 1px 0 rgba(255,255,255,.9) inset, 0 8px 22px -12px rgba(16,60,40,.28);
+    --shadow-lg: 0 16px 38px -16px rgba(16,60,40,.36); --shadow-float: 0 24px 50px -18px rgba(16,60,40,.42);
+    --radius-sm: 10px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 26px;
+    --nav-bg: #ffffff; --nav-fg: #10261d; --nav-dim: #53685e; --nav-hover: rgba(16,60,40,.07);
+    --nav-active-bg: var(--primary-gradient); --nav-active-fg: #fff;
+}
+:root[data-theme-preset="bybi"] .ambient-bg { background: radial-gradient(circle at 8% 0%, hsla(var(--hue-primary), 70%, 62%, .22), transparent 46%), radial-gradient(circle at 96% 92%, hsla(calc(var(--hue-primary) + 70), 75%, 70%, .18), transparent 50%); }
+:root[data-theme-preset="bybi"] .card { background: linear-gradient(180deg, #ffffff, #f7fcf9); }
+:root[data-theme-preset="bybi"] .btn-primary { box-shadow: 0 8px 18px -8px hsla(var(--hue-primary), 70%, 25%, .6), 0 1px 0 rgba(255,255,255,.35) inset; }
+
+/* ---------- 8. MALAM (gelap biru, kaca buram) — navigasi: sidebar kaca dengan submenu akordeon. Lihat js/glass-nav.js ---------- */
+:root[data-theme-preset="malam"] {
+    --hue-primary: 228;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --bg-body: #0b1243; --bg-surface: #16205f; --bg-surface-hover: #1f2b7a; --bg-glass: rgba(22,32,95,.8);
+    --text-main: #eef1ff; --text-muted: #aeb8f0; --text-light: #909ad4;
+    --border-light: rgba(170,185,255,.18); --border-medium: rgba(170,185,255,.32);
+    --primary: hsl(var(--hue-primary), 85%, 68%); --primary-dark: hsl(var(--hue-primary), 80%, 58%);
+    --primary-light: hsla(var(--hue-primary), 90%, 72%, .16);
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 76%, 56%), hsl(calc(var(--hue-primary) + 26), 70%, 58%));
+    --success: #3fdba0; --success-dark: #22b982; --success-light: rgba(63,219,160,.15);
+    --danger: #ff6b85; --danger-dark: #ff4a6a; --danger-light: rgba(255,107,133,.16);
+    --warning: #ffd36b; --warning-dark: #ffbf3d; --warning-light: rgba(255,211,107,.16);
+    --shadow-sm: 0 0 0 1px rgba(170,185,255,.12); --shadow-md: 0 0 0 1px rgba(170,185,255,.14), 0 12px 30px -14px rgba(4,8,50,.8);
+    --shadow-lg: 0 0 0 1px rgba(170,185,255,.16), 0 20px 50px -18px rgba(4,8,50,.9); --shadow-float: 0 26px 60px -18px rgba(4,8,50,.95);
+    --radius-sm: 10px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 26px;
+    --nav-bg: rgba(20,30,105,.42); --nav-fg: #eef1ff; --nav-dim: #b3bdf3; --nav-hover: rgba(255,255,255,.09);
+    --nav-active-bg: rgba(255,255,255,.17); --nav-active-fg: #ffffff;
+}
+/* Latar danau malam: langit, bulan, bintang, gunung, pantulan (semua CSS/SVG ringan, tanpa gambar eksternal) */
+:root[data-theme-preset="malam"] .ambient-bg {
+    top: 0; left: 0; width: 100%; height: 100%;
+    background:
+        radial-gradient(circle at 72% 14%, #fff 0 20px, rgba(255,255,255,.55) 22px, rgba(190,205,255,.28) 56px, rgba(150,170,255,.1) 120px, transparent 220px),
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E%3Ccircle cx=%22171%22 cy=%2283%22 r=%221%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%2243%22 cy=%22280%22 r=%220.6%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ccircle cx=%22304%22 cy=%2235%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2225%22 cy=%2250%22 r=%221%22 fill=%22%23fff%22 fill-opacity=%220.85%22/%3E%3Ccircle cx=%2241%22 cy=%22129%22 r=%220.6%22 fill=%22%23fff%22 fill-opacity=%220.85%22/%3E%3Ccircle cx=%2236%22 cy=%22295%22 r=%220.6%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22328%22 cy=%22327%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22301%22 cy=%22305%22 r=%221%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22119%22 cy=%2229%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22154%22 cy=%22220%22 r=%220.7%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22298%22 cy=%22163%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2258%22 cy=%22303%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22196%22 cy=%2255%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22294%22 cy=%2236%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22260%22 cy=%22354%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.85%22/%3E%3Ccircle cx=%22166%22 cy=%22244%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.85%22/%3E%3Ccircle cx=%22191%22 cy=%22159%22 r=%220.7%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22130%22 cy=%2247%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ccircle cx=%22274%22 cy=%22259%22 r=%220.8%22 fill=%22%23fff%22 fill-opacity=%220.85%22/%3E%3Ccircle cx=%22153%22 cy=%22317%22 r=%220.6%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22268%22 cy=%22220%22 r=%220.7%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ccircle cx=%2283%22 cy=%22256%22 r=%221%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22348%22 cy=%2245%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ccircle cx=%22180%22 cy=%22185%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.85%22/%3E%3Ccircle cx=%22302%22 cy=%22239%22 r=%220.6%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22144%22 cy=%22248%22 r=%221.4%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%2237%22 cy=%22164%22 r=%221.4%22 fill=%22%23fff%22 fill-opacity=%220.85%22/%3E%3Ccircle cx=%22151%22 cy=%22203%22 r=%221.4%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ccircle cx=%2217%22 cy=%22242%22 r=%220.8%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22318%22 cy=%2265%22 r=%221%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22117%22 cy=%22153%22 r=%220.7%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22209%22 cy=%22206%22 r=%221%22 fill=%22%23fff%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%2291%22 cy=%22235%22 r=%221%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ccircle cx=%2276%22 cy=%22226%22 r=%221.2%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ccircle cx=%22218%22 cy=%22189%22 r=%221.4%22 fill=%22%23fff%22 fill-opacity=%220.85%22/%3E%3Ccircle cx=%22124%22 cy=%2283%22 r=%220.6%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Cpath d=%22M88 64Q88 70 94 70Q88 70 88 76Q88 70 82 70Q88 70 88 64Z%22 fill=%22%23fff%22 fill-opacity=%22.9%22/%3E%3Cpath d=%22M262 209Q262 214 267 214Q262 214 262 219Q262 214 257 214Q262 214 262 209Z%22 fill=%22%23fff%22 fill-opacity=%22.9%22/%3E%3C/svg%3E") 0 0 / 360px 360px repeat,
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 440%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22l%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232e3fb3%22/%3E%3Cstop offset=%221%22 stop-color=%22%23141d66%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22m%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233a4ac0%22 stop-opacity=%22.0%22/%3E%3Cstop offset=%221%22 stop-color=%22%233a4ac0%22 stop-opacity=%22.5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M0 252L180 192 330 234 520 150 700 240 880 182 1060 238 1240 162 1420 232 1600 192V330H0Z%22 fill=%22%232f3ea6%22 fill-opacity=%22.55%22/%3E%3Cpath d=%22M0 288L220 228 420 278 640 212 860 282 1080 238 1300 292 1600 242V330H0Z%22 fill=%22%23243192%22 fill-opacity=%22.85%22/%3E%3Cpath d=%22M0 308Q400 288 800 308T1600 302V330H0Z%22 fill=%22%23131c66%22/%3E%3Crect y=%22316%22 width=%221600%22 height=%22124%22 fill=%22url%28%23l%29%22/%3E%3Cpath d=%22M0 316L180 376 330 334 520 418 700 328 880 386 1060 330 1240 406 1420 336 1600 376V316Z%22 fill=%22url%28%23m%29%22 fill-opacity=%22.35%22/%3E%3Cellipse cx=%221152%22 cy=%22376%22 rx=%2296%22 ry=%2219%22 fill=%22%23b8c4ff%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%221152%22 cy=%22376%22 rx=%2244%22 ry=%229%22 fill=%22%23dbe2ff%22 fill-opacity=%22.6%22/%3E%3Cg stroke=%22%239fb0ff%22 stroke-opacity=%22.16%22 stroke-width=%222%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M240 352h160M900 345h230M1230 358h200M520 372h140M60 384h120%22/%3E%3C/g%3E%3C/svg%3E") 72% 100% / max(100%, 1000px) auto no-repeat,
+        linear-gradient(180deg, #1b2b8a 0%, #121c68 48%, #0b1346 100%);
+}
+:root[data-theme-preset="malam"] body { background: #0b1346; }
+:root[data-theme-preset="malam"] .card, :root[data-theme-preset="malam"] .mx-card { background: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.04)), rgba(18,27,92,.58); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border: 1px solid rgba(190,205,255,.2); }
+:root[data-theme-preset="malam"] .btn-primary { box-shadow: 0 8px 22px -8px hsla(var(--hue-primary), 90%, 55%, .65); }
+:root[data-theme-preset="malam"] .text-primary { color: #b9c6ff; }
+:root[data-theme-preset="malam"] .sub-tab-pill.active { background: var(--primary-gradient); color: #fff; }
+:root[data-theme-preset="malam"] .app-header { border-bottom-color: rgba(190,205,255,.2); }
+
+/* ---------- 9. SAKURA (terang, merah muda lembut) — v13. Navigasi: sidebar bawaan ---------- */
+:root[data-theme-preset="sakura"] {
+    --hue-primary: 340;
+    --font-display: 'Fraunces', Georgia, serif; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --bg-body: #fdf1f4; --bg-surface: #ffffff; --bg-surface-hover: #fbe6ec; --bg-glass: rgba(255,255,255,.9);
+    --text-main: #3a1f2b; --text-muted: #7a5565; --text-light: #82566a;
+    --border-light: #f3d9e1; --border-medium: #e8bfcd;
+    --primary: hsl(var(--hue-primary), 62%, 42%); --primary-dark: hsl(var(--hue-primary), 66%, 32%);
+    --primary-light: hsl(var(--hue-primary), 70%, 94%);
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 62%, 42%), hsl(calc(var(--hue-primary) + 14), 60%, 48%));
+    --success: #2f8a63; --success-dark: #206b4a; --success-light: #daf0e5;
+    --danger: #c43a50; --danger-dark: #9d2b3d; --danger-light: #fbdfe4;
+    --warning: #bd8219; --warning-dark: #92620f; --warning-light: #f8ebc9;
+    --shadow-sm: 0 1px 2px rgba(90,40,60,.07); --shadow-md: 0 8px 22px -12px rgba(120,40,70,.25);
+    --shadow-lg: 0 16px 38px -16px rgba(120,40,70,.32); --shadow-float: 0 24px 50px -18px rgba(120,40,70,.4);
+    --radius-sm: 10px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 28px;
+    --nav-bg: #ffffff; --nav-fg: #3a1f2b; --nav-dim: #8d6676; --nav-hover: rgba(184,45,94,.08);
+    --nav-active-bg: var(--primary-gradient); --nav-active-fg: #ffffff;
+}
+:root[data-theme-preset="sakura"] .ambient-bg { background: radial-gradient(circle at 0% 0%, hsla(var(--hue-primary), 80%, 80%, .35), transparent 46%), radial-gradient(circle at 100% 100%, hsla(calc(var(--hue-primary) + 40), 70%, 85%, .3), transparent 50%); }
+:root[data-theme-preset="sakura"] .brand-title { font-style: italic; }
+
+/* ---------- 10. KOPI (gelap, cokelat espresso & karamel) — v13. Navigasi: sidebar bawaan ---------- */
+:root[data-theme-preset="kopi"] {
+    --hue-primary: 32;
+    --font-display: 'Fraunces', Georgia, serif; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --bg-body: #17110d; --bg-surface: #221a14; --bg-surface-hover: #2d231b; --bg-glass: rgba(34,26,20,.88);
+    --text-main: #f3e9dd; --text-muted: #bfae9c; --text-light: #a8957f;
+    --border-light: rgba(230,190,140,.14); --border-medium: rgba(230,190,140,.26);
+    --primary: hsl(var(--hue-primary), 70%, 62%); --primary-dark: hsl(var(--hue-primary), 65%, 50%);
+    --primary-light: hsla(var(--hue-primary), 70%, 62%, .16);
+    --primary-gradient: linear-gradient(135deg, hsl(var(--hue-primary), 70%, 60%), hsl(calc(var(--hue-primary) - 8), 62%, 50%));
+    --success: #6fcf9f; --success-dark: #46b07f; --success-light: rgba(111,207,159,.14);
+    --danger: #ff7d7d; --danger-dark: #f05f5f; --danger-light: rgba(255,125,125,.15);
+    --warning: #f0c060; --warning-dark: #e0a734; --warning-light: rgba(240,192,96,.15);
+    --shadow-sm: 0 0 0 1px rgba(230,190,140,.08); --shadow-md: 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg: 0 16px 40px -14px rgba(0,0,0,.7); --shadow-float: 0 24px 56px -16px rgba(0,0,0,.8);
+    --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 18px;
+    --nav-bg: #100b08; --nav-fg: #f3e9dd; --nav-dim: #ad9b87; --nav-hover: rgba(230,190,140,.09);
+    --nav-active-bg: var(--primary-gradient); --nav-active-fg: #1a1008;
+}
+:root[data-theme-preset="kopi"] .ambient-bg { background: radial-gradient(circle at 100% 0%, hsla(var(--hue-primary), 80%, 55%, .16), transparent 48%), radial-gradient(circle at 0% 100%, rgba(120,70,30,.2), transparent 52%); }
+:root[data-theme-preset="kopi"] .btn-primary { color: #1a1008; }

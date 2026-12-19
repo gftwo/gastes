@@ -1,0 +1,192 @@
+/* ── NEW HOME SCREEN STYLES (REVISED) ── */
+
+/* Hero Balance */
+.home-hero {
+    background:
+        radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.22) 0%, transparent 55%),
+        radial-gradient(90% 80% at 0% 100%, rgba(0, 0, 0, 0.16) 0%, transparent 60%),
+        var(--primary-gradient);
+    border-radius: var(--radius-xl);
+    padding: 1.65rem 1.5rem 1.5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 14px 32px -10px hsla(var(--hue-primary), var(--sat-primary), 45%, 0.45);
+}
+
+.home-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.14), transparent 42%);
+    pointer-events: none;
+}
+
+.home-hero::after {
+    content: none;
+}
+
+.home-hero-greeting {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.home-hero-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.72);
+    position: relative;
+    z-index: 1;
+}
+
+.home-hero-amount {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 6vw, 2.35rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin: 0.25rem 0 1.25rem;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.home-hero-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    position: relative;
+    z-index: 1;
+}
+
+.home-mini-card {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 0.95rem;
+    min-height: 68px;
+    transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.home-mini-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.home-mini-card:active {
+    transform: scale(0.97);
+}
+
+.home-mini-card .bc-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 0.35rem;
+}
+
+.home-mini-card .bc-value {
+    font-size: 0.98rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+/* Quick Stats Row */
+.home-stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
+}
+
+.home-stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem 0.95rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.home-stat-pill:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-medium);
+}
+
+.home-stat-pill:active {
+    transform: scale(0.98);
+}
+
+.home-stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.home-stat-pill.income .home-stat-icon {
+    background: var(--success-light);
+    color: var(--success-dark);
+}
+
+.home-stat-pill.expense .home-stat-icon {
+    background: var(--danger-light);
+    color: var(--danger-dark);
+}
+
+.home-stat-val {
+    font-size: 0.92rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main);
+    line-height: 1.15;
+}
+
+.home-stat-lbl {
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 0.1rem;
+}
+
+/* Tx Card */
+.home-tx-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    padding: 1.35rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border-light);
+}
+
+.home-tx-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-light);
+}
